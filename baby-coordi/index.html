@@ -700,23 +700,6 @@ function openPasteSheet(target) {
   };
 }
 
-function choosePasteSlot() {
-  openSheet(
-    '<h3>어디에 넣을까요?</h3>' +
-    '<p class="sub">붙여넣은 사진을 넣을 곳을 골라주세요.</p>' +
-    '<div class="slotpick" id="pickGrid">' +
-      '<button data-t="ref"><span class="e">🖼️</span>참고 코디</button>' +
-      SLOTS.map(s => '<button data-t="' + s.key + '"><span class="e">' + s.emoji + '</span>' + s.label + '</button>').join('') +
-    '</div>'
-  );
-  $('#pickGrid').addEventListener('click', ev => {
-    const b = ev.target.closest('button[data-t]');
-    if (!b) return;
-    const t = b.dataset.t;
-    closeSheet();
-    openPasteSheet(t === 'ref' ? 'ref' : t);
-  });
-}
 
 document.addEventListener('paste', ev => {
   const cd = ev.clipboardData;
@@ -1495,8 +1478,6 @@ $('#btnAddRef2').addEventListener('click', () => pickFiles(true, files => addIma
 $('#btnPasteRef').addEventListener('click', () => openPasteSheet('ref'));
 $('#btnPasteRef2').addEventListener('click', () => openPasteSheet('ref'));
 
-$('#btnPasteRef').classList.add('chip');
-$('#btnPasteRef2').classList.add('chip');
 
 (async function init() {
   await load();
